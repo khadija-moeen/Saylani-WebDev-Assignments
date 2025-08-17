@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <style>
+    /* ===== Global Styles ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: white;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3 { color: #00c6ff; }
+    section { padding: 80px 10%; text-align: center; }
+
+    /* ===== Navbar ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      background: rgba(0,0,0,0.8);
+      padding: 15px 10%;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 1000;
+    }
+    nav a {
+      color: white; text-decoration: none;
+      margin: 0 15px;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #00c6ff; }
+
+    /* ===== Header ===== */
+    header {
+      height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+    }
+    header h1 { font-size: 3rem; }
+    header p { font-size: 1.2rem; margin-top: 10px; }
+
+    /* ===== About Section ===== */
+    #about img {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      border: 3px solid #00c6ff;
+    }
+
+    /* ===== Skills Section ===== */
+    #skills .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 20px;
+    }
+    .skill {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+    .skill:hover { transform: scale(1.1); }
+
+    /* ===== Projects Slider ===== */
+    .slider {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.6s ease-in-out;
+    }
+    .slide {
+      min-width: 100%;
+      height: 300px;
+      display: flex; justify-content: center; align-items: center;
+      font-size: 2rem;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+    }
+    .buttons {
+      position: absolute; top: 50%; width: 100%;
+      display: flex; justify-content: space-between;
+      transform: translateY(-50%);
+    }
+    .btn {
+      background: rgba(0,0,0,0.6); border: none;
+      color: white; font-size: 2rem;
+      padding: 10px 15px; cursor: pointer;
+      border-radius: 50%;
+    }
+
+    /* ===== Contact Section ===== */
+    form {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 15px; max-width: 400px; margin: auto;
+    }
+    input, textarea {
+      width: 100%; padding: 10px;
+      border: none; border-radius: 8px;
+    }
+    button {
+      background: #00c6ff; color: white;
+      border: none; padding: 10px 20px;
+      border-radius: 8px; cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover { background: #0072ff; }
+
+    /* ===== Scroll to Top ===== */
+    #topBtn {
+      position: fixed; bottom: 20px; right: 20px;
+      background: #00c6ff; border: none; color: white;
+      padding: 10px 15px; border-radius: 50%;
+      cursor: pointer; display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h2>Portfolio</h2>
+    <div>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <h1>Hello, I'm Khadija</h1>
+    <p>Web Developer | Learner | Designer</p>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <img src="https://via.placeholder.com/150" alt="profile">
+    <p>I am a passionate Computer Science student and aspiring Web Developer who loves creating modern, responsive websites.</p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="skill">💻 HTML</div>
+      <div class="skill">🎨 CSS</div>
+      <div class="skill">⚡ JavaScript</div>
+      <div class="skill">🌐 React</div>
+      <div class="skill">🗄️ MySQL</div>
+      <div class="skill">🔒 Cyber Security Basics</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="slider">
+      <div class="slides">
+        <div class="slide">🌟 Portfolio Website</div>
+        <div class="slide">🛒 eCommerce App</div>
+        <div class="slide">📝 ToDo List</div>
+        <div class="slide">📊 Dashboard</div>
+      </div>
+      <div class="buttons">
+        <button class="btn" id="prev">❮</button>
+        <button class="btn" id="next">❯</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="alert('Message Sent!'); return false;">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- Scroll to Top -->
+  <button id="topBtn">↑</button>
+
+  <script>
+    // Projects slider
+    const slides = document.querySelector('.slides');
+    const slideCount = document.querySelectorAll('.slide').length;
+    let index = 0;
+    document.getElementById('next').onclick = () => {
+      index = (index + 1) % slideCount;
+      slides.style.transform = `translateX(${-index * 100}%)`;
+    };
+    document.getElementById('prev').onclick = () => {
+      index = (index - 1 + slideCount) % slideCount;
+      slides.style.transform = `translateX(${-index * 100}%)`;
+    };
+
+    // Scroll to Top button
+    const topBtn = document.getElementById('topBtn');
+    window.onscroll = () => {
+      if (document.documentElement.scrollTop > 200) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    };
+    topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  </script>
+
+</body>
+</html>

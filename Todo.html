@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-top: 50px;
+}
+
+#inputtodo {
+  padding: 8px;
+  width: 200px;
+}
+
+#addBtn {
+  padding: 8px 12px;
+  margin-left: 5px;
+  cursor: pointer;
+}
+
+#taskList {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+#taskList li {
+  margin: 8px 0;
+  padding: 8px;
+  background: #f2f2f2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+</style>
+<body>
+    <h1>To-Do App</h1>
+    <input type="text" id="inputtodo" placeholder="Enter your task">
+    <button id="addBtn">Add task</button>
+    <ul id="tasklist"></ul>
+</body>
+<script>
+const input = document.getElementById("inputtodo");
+const addBtn = document.getElementById("addBtn");
+const taskList = document.getElementById("tasklist");
+
+addBtn.addEventListener("click", function () {
+  if (input.value.trim() !== "") {
+    let li = document.createElement("li");
+    li.textContent = input.value;
+
+    // delete button
+    let delBtn = document.createElement("button");
+    delBtn.textContent = "❌";
+    delBtn.onclick = function () {
+      li.remove();
+    };
+
+    li.appendChild(delBtn);
+    taskList.appendChild(li);
+
+    input.value = ""; // clear input
+  } else {
+    alert("Please enter a task!");
+  }
+});
+
+</script>
+</html>
